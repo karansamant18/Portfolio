@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --surface: 244 247 248;
+  --fg: 10 13 16;
+  --muted: 82 98 108;
+  --soft: 95 111 121;
+  --line: 208 219 223;
+  --accent: 10 13 16;
+  --dot: 195 206 211;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 17 15 11;
+  --surface: 26 23 18;
+  --fg: 240 234 221;
+  --muted: 185 176 159;
+  --soft: 141 133 118;
+  --line: 42 38 32;
+  --accent: 240 234 221;
+  --dot: 58 52 43;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg font-sans text-[17px] leading-relaxed text-fg antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+  ::selection {
+    @apply bg-accent/20;
+  }
+}
+
+@layer components {
+  .link {
+    @apply border-b border-line transition-colors hover:border-fg;
+  }
+  .chip {
+    @apply inline-block rounded-full border border-line bg-bg px-3 py-1 font-mono text-[12.5px] text-muted;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface transition-colors duration-200 hover:border-fg;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors;
+  }
+  .btn-solid {
+    @apply btn bg-accent text-white hover:opacity-90 dark:text-black;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-bg text-fg hover:border-fg;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
